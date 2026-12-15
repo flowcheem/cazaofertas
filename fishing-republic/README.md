@@ -20,7 +20,7 @@ The current prototype includes:
 - Cloudflare Worker: `fishing-republic`
 - Static assets: `public/`
 - Wrangler configuration: `wrangler.toml`
-- GitHub Actions deployment: manual `workflow_dispatch` only (no push-triggered deployment)
+- Standalone workflow template: `deploy/deploy.yml` (copy to `.github/workflows/deploy.yml` in the new repository; manual `workflow_dispatch` only)
 
 Required GitHub repository secrets, to be added when the independent repository is ready:
 - `CLOUDFLARE_API_TOKEN`
@@ -34,7 +34,7 @@ Serve the `public/` directory with any static HTTP server. No build step is requ
 
 ## Release gates
 
-1. Move this folder into a new standalone GitHub repository named `fishing-republic`; do not merge it into the CazaOfertas project.
+1. Create a new standalone GitHub repository named `fishing-republic`; copy the contents of this folder to its repository root. Copy `deploy/deploy.yml` to `.github/workflows/deploy.yml`. Do not merge this project into CazaOfertas.
 2. Add existing Cloudflare credentials as repository secrets without exposing their values.
 3. Verify the Amazon Associates account status and register/obtain approval for this site before enabling Special Links.
 4. Verify Dominican fishing rules against current official resolutions and legal instruments before publishing species-specific size, bag, closure or season claims.
