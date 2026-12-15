@@ -1,11 +1,6 @@
 name: Deploy Fishing Republic
 
 on:
-  push:
-    branches: [main, feature/fishing-republic]
-    paths:
-      - 'fishing-republic/**'
-      - '.github/workflows/deploy-fishing-republic.yml'
   workflow_dispatch:
 
 jobs:
