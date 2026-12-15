@@ -1,0 +1,26 @@
+name: Deploy Fishing Republic
+
+on:
+  push:
+    branches: [feature/fishing-republic]
+    paths:
+      - 'fishing-republic/**'
+      - '.github/workflows/deploy-fishing-republic.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy Fishing Republic to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config fishing-republic/wrangler.toml
